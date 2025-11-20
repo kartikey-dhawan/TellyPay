@@ -3,24 +3,17 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TellyPay Finance Project</title>
+    <title>Home page</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background-color: #d1def2;
+            background-color: #e2eff0;
             margin: 0;
             padding: 0;
-            color: #2e334f;
         }
 
         header {
             background: #badcec;
-            color: #0a0a0a;
             padding: 20px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
         }
 
         .logo {
@@ -30,7 +23,6 @@
             cursor: pointer;
         }
       
-
         .search-bar input {
             padding: 10px 15px;
             width: 250px;
@@ -40,39 +32,45 @@
         }
 
         .container {
+            margin-top: 40px;
+            height: 230px;
             padding: 30px;
             display: flex;
-            justify-content: space-between;
-            gap: 20px;
-            background: linear-gradient(120deg, #9be8e8, #696497);
+            justify-content: space-around;
+
+            gap: 15px;
+            background-color: #88a9d7;
         }
 
         .card {
-            background: #eac6c6;
+            background: #d7dddd;
             padding: 20px;
             border-radius: 15px;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-            flex: 1;
             cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-        }
+            width: 180px;
+            height: 180px;
+        
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            gap: 10px;
+       }
+
 
         .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 6px 15px black;
             background-color: #f0f8ff;
-        }
-        .card:hover {
-            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
         }
 
         .card h2 {
             margin-top: 0;
-            color: #2d76e2;
+            color: #27508d;
         }
 
         .about-section {
-            background: #cfb4c5;
+            background: #a9b7d6;
             padding: 30px;
             margin: 20px;
             border-radius: 15px;
@@ -91,31 +89,36 @@
 <body>
     <header>
         <div class="logo">TellyPay Finance</div>
-        <div class="search-bar">
-            <input type="text" placeholder="Search bar" />
-        </div>
     </header>
 
     <div class="container">
-        <div class="card">
-            <h2>Account Aggregation</h2>
-            <p>View all your bank accounts, credit cards, and wallets in one place.</p>
-        </div>
+        <a href="index_6.html" style="text-decoration: none;">
+            <div class="card">
+                <h2>Account Aggregation</h2>
+                <p style="color: black;">View all your bank accounts, credit cards, and wallets in one place.</p>
+            </div>
+        </a>
 
-        <div class="card">
-            <h2>Expense Tracking</h2>
-            <p>Track where your money goes with categorized expense reports.</p>
-        </div>
+        <a href="index_5.html" style="text-decoration: none;">
+            <div class="card">
+                <h2>Expense Tracking</h2>
+                <p style="color: black;">Track where your money goes with categorized expense reports.</p>
+            </div>
+        </a>
 
-        <div class="card">
-            <h2>Savings</h2>
-            <p>Monitor your savings goals and stay on top of your financial growth.</p>
-        </div>
+        <a href="index_3.html" style="text-decoration: none;">
+            <div class="card">
+                <h2>Savings</h2>
+                <p style="color: black;">Monitor your savings goals and stay on top of your financial growth.</p>
+            </div>
+        </a>
 
-        <div class="card">
-            <h2>Balance Left</h2>
-            <p>Check your remaining balance after expenses.</p>
-        </div>
+        <a href="index_4.html" style="text-decoration: none;">
+            <div class="card">
+                <h2>Balance Left</h2>
+                <p style="color: black;">Check your remaining balance after expenses.</p>
+            </div>
+        </a>
     </div>
 
     <div class="about-section">
