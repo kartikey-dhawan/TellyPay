@@ -4,27 +4,205 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Saving page</title>
+
     <style>
+        .msg {
+            text-align: center;
+            font-size: 16px;
+            margin-top: 15px;
+            color: #27508d;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }   
+
+        body.dark-mode .msg {
+            color: #93c5fd;
+        }
         body {
             margin: 0px;
             background-color: rgb(194, 218, 235);
+            font-family: Arial, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+            color: #2d6cdf;
+        }
+
+        .box {
+            width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #dbeefc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .box h2 {
+            color: #27508d;
+            text-align: center;
+        }
+
+        .box p {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: #2d6cdf;
+            color: white;
+            font-size: 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #1f4fb5;
+        }
+
+        /* ================= DARK MODE ================= */
+
+        body.dark-mode {
+            background-color: #020617;
+            color: #e5e7eb;
+        }
+
+        body.dark-mode h1 {
+            color: #60a5fa;
+        }
+
+        body.dark-mode .box {
+            background-color: #0f172a;
+            color: #e5e7eb;
+            box-shadow: 0 0 12px rgba(15,23,42,0.8);
+        }
+
+        body.dark-mode .box h2 {
+            color: #93c5fd;
+        }
+
+        body.dark-mode .box p {
+            color: #cbd5f5;
+        }
+
+        body.dark-mode .btn {
+            background: #2563eb;
+        }
+
+        body.dark-mode .btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* ================= TOGGLE SWITCH ================= */
+
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            padding: 10px 20px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: #cbd5e1;
+            transition: 0.3s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            content: "";
+            position: absolute;
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2563eb;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.6rem;
+               margin-top: 15px;
+            }
+
+            .box {
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            .box h2 {
+                font-size: 1.15rem;
+            }
+
+            .box p {
+                font-size: 0.95rem;
+            }
+
+            .btn {
+                padding: 12px;
+                font-size: 1rem;
+            }
+
+            .top-bar {
+                justify-content: center;
+                padding: 10px;
+            }
+        } 
     </style>
+
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <h1 style="text-align: center; margin-top: 20px; color: #2d6cdf; font-family: Arial, sans-serif;">
-        Welcome to the Saving Page!
-    </h1>
-    <div style="width: 400px; margin: 50px auto; padding: 20px; background: #dbeefc; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); font-family: Arial, sans-serif;">
-        <h2 style="color: #27508d; text-align: center;">Your Savings Overview</h2>
-        <p style="font-size: 16px; color: #333;">
-            Here you can track your savings goals and monitor your progress. Start saving today to secure your financial future!
-        </p>
-        <button style="width: 100%; padding: 15px; background: #2d6cdf; color: white; font-size: 18px; border: none; border-radius: 6px; cursor: pointer; margin-top: 20px;">
-            Start Saving
-        </button>
+
+    <div class="top-bar">
+        <label class="switch">
+            <input type="checkbox" id="themeToggle">
+            <span class="slider"></span>
+        </label>
     </div>
 
-    
+    <h1>Welcome to the Saving Page!</h1>
+
+    <div class="box">
+        <h2>Your Savings Overview</h2>
+        <p>
+            Here you can track your savings goals and monitor your progress.
+            Start saving today to secure your financial future!
+        </p>
+        <button class="btn" id="saveBtn">Start Saving</button>
+        <p id="featureMessage" class="msg"></p>
+    </div>
+
 </body>
 </html>

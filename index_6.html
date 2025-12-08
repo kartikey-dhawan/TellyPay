@@ -4,26 +4,208 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Account Aggregation</title>
+
     <style>
+        .msg {
+            text-align: center;
+            font-size: 16px;
+            margin-top: 15px;
+            color: #27508d;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }   
+
+        body.dark-mode .msg {
+            color: #93c5fd;
+        }
+
         body {
-            margin: 0px;
+            margin: 0;
             background-color: rgb(194, 218, 235);
+            font-family: Arial, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+            color: #2d6cdf;
+            font-size: 2rem;
+        }
+
+        .box {
+            max-width: 400px;
+            width: 90%;
+            margin: 40px auto;
+            padding: 20px;
+            background: #dbeefc;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .box h2 {
+            color: #27508d;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+
+        .box p {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: #2d6cdf;
+            color: white;
+            font-size: 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #1f4fb5;
+        }
+
+        body.dark-mode {
+            background-color: #020617;
+            color: #e5e7eb;
+        }
+
+        body.dark-mode h1 {
+            color: #60a5fa;
+        }
+
+        body.dark-mode .box {
+            background-color: #0f172a;
+            color: #e5e7eb;
+            box-shadow: 0 0 12px rgba(15,23,42,0.8);
+        }
+
+        body.dark-mode .box h2 {
+            color: #93c5fd;
+        }
+
+        body.dark-mode .box p {
+            color: #cbd5f5;
+        }
+
+        body.dark-mode .btn {
+            background-color: #2563eb;
+        }
+
+        body.dark-mode .btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            padding: 10px 20px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: #cbd5e1;
+            transition: 0.3s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            content: "";
+            position: absolute;
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #2563eb;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.6rem;
+                margin-top: 15px;
+            }
+
+            .box {
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            .box h2 {
+                font-size: 1.15rem;
+            }
+
+            .box p {
+                font-size: 0.95rem;
+            }
+
+            .btn {
+                padding: 12px;
+                font-size: 1rem;
+            }
+
+            .top-bar {
+                justify-content: center;
+                padding: 10px;
+            }
         }
     </style>
+
+    <script src="script.js" defer></script>
 </head>
+
 <body>
-    <h1 style="text-align: center; margin-top: 20px; color: #2d6cdf; font-family: Arial, sans-serif;">
-        Account Aggregation Page
-    </h1>
-    <div style="width: 400px; margin: 50px auto; padding: 20px; background: #dbeefc; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); font-family: Arial, sans-serif;">
-        <h2 style="color: #27508d; text-align: center;">Aggregate Your Accounts</h2>
-        <p style="font-size: 16px; color: #333;">
-            Here you can link and view all your financial accounts in one place for easier management and tracking. Start aggregating now to simplify your finances!
-        </p>
-        <button style="width: 100%; padding: 15px; background: #2d6cdf; color: white; font-size: 18px; border: none; border-radius: 6px; cursor: pointer; margin-top: 20px;">
-            Aggregate Accounts
-        </button>
+
+    <div class="top-bar">
+        <label class="switch">
+            <input type="checkbox" id="themeToggle">
+            <span class="slider"></span>
+        </label>
     </div>
-    
+
+    <h1>Account Aggregation Page</h1>
+
+    <div class="box">
+        <h2>Aggregate Your Accounts</h2>
+        <p>
+            Here you can link and view all your financial accounts in one place
+            for easier management and tracking. Start aggregating now to simplify your finances!
+        </p>
+        <button class="btn" id="aggregateBtn">Aggregate Accounts</button>
+        <p id="featureMessage" class="msg"></p>
+    </div>
+
 </body>
 </html>
